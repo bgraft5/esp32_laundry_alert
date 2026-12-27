@@ -1,0 +1,10 @@
+# ESP-IDF build output
+build/
+sdkconfig.old
+managed_components/
+
+# Editor settings
+.vscode/
+
+# Private settings (WiFi password)
+secrets.h

@@ -2,7 +2,7 @@
 
 
 
-An ESP32-C3 device that detects when a washing machine finishes and sends a push notification to your phone.
+An ESP32-C3 device that detects when a washing machine cycle finishes and sends a push notification to your phone, alerting you that it's time to move the laundry.
 
 
 

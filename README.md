@@ -20,5 +20,6 @@ An ESP32-C3 device that detects when a washing machine finishes and sends a push
 
 ## Build log
 
-1. `experiments/1-blink`: blink the onboard LED (GPIO8)
+1. `experiments/1-blink`: blink the onboard LED (GPIO8) every half a second
+2. `experiments/2-button`: LED controlled by the BOOT button (GPIO9), prints "LED on/off" on press/release
 

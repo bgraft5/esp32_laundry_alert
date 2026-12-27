@@ -3,7 +3,7 @@ set(CMAKE_HOST_SYSTEM_NAME "Windows")
 set(CMAKE_HOST_SYSTEM_VERSION "10.0.26300")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "AMD64")
 
-include("C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/toolchain/toolchain-esp32c3.cmake")
+include("C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/toolchain/toolchain-esp32c3.cmake")
 
 set(CMAKE_SYSTEM "Generic")
 set(CMAKE_SYSTEM_NAME "Generic")

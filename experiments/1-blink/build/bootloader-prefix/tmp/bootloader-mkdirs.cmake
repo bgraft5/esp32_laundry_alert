@@ -10,18 +10,18 @@ if(NOT EXISTS "C:/esp/v6.1.1/esp-idf/components/bootloader/subproject")
   file(MAKE_DIRECTORY "C:/esp/v6.1.1/esp-idf/components/bootloader/subproject")
 endif()
 file(MAKE_DIRECTORY
-  "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader"
-  "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader-prefix"
-  "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader-prefix/tmp"
-  "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader-prefix/src/bootloader-stamp"
-  "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader-prefix/src"
-  "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader-prefix/src/bootloader-stamp"
+  "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader"
+  "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader-prefix"
+  "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader-prefix/tmp"
+  "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader-prefix/src/bootloader-stamp"
+  "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader-prefix/src"
+  "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader-prefix/src/bootloader-stamp"
 )
 
 set(configSubDirs )
 foreach(subDir IN LISTS configSubDirs)
-    file(MAKE_DIRECTORY "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
+    file(MAKE_DIRECTORY "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
 endforeach()
 if(cfgdir)
-  file(MAKE_DIRECTORY "C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
+  file(MAKE_DIRECTORY "C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
 endif()

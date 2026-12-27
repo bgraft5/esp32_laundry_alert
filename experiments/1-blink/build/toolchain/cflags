@@ -1,4 +1,4 @@
 -march=rv32imc_zicsr_zifencei
 -mtune=esp-base
-"-specs=C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/specs/picolibc.specs"
+"-specs=C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/specs/picolibc.specs"
 -D__PICOLIBC_ERRNO_FUNCTION=__errno

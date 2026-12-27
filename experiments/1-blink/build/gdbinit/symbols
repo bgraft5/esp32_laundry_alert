@@ -23,8 +23,8 @@ end
 
 # Load bootloader symbols
 set confirm off
-    add-symbol-file C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/bootloader/bootloader.elf
+    add-symbol-file C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/bootloader/bootloader.elf
 set confirm on
 
 # Load application symbols
-file C:/Users/bened/esp/esp32_laundry_alert/experiments/01-blink/build/blink.elf
+file C:/Users/bened/esp/esp32_laundry_alert/experiments/1-blink/build/blink.elf

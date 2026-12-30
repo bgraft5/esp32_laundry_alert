@@ -28,7 +28,7 @@ void app_main(void)
     gpio_set_pull_mode(BUTTON_PIN, GPIO_PULLUP_ONLY); //turn on button pin's pull-up
 
     int last = 1; // creating a variable to avoid printing every 10ms (not pressed = 1)
-    gpio_set_level(LED_PIN, 1); //start with pin off
+    gpio_set_level(LED_PIN, 1); //start with LED pin off
     printf("LED off\n");
 
     while(1){

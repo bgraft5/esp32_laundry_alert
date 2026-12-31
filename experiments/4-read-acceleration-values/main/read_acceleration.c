@@ -111,8 +111,17 @@ void app_main(void)
                data[0], data[1], data[2], data[3], data[4], data[5]);
 
         // 4c: convert to g's
-        // combine high/low bytes into int16_t, divide by 16384.0, print X/Y/Z
+        // combine high/low bytes into int16_t, divide by 16384, print X/Y/Z
+        int16_t raw_x = (int16_t)((data[0] << 8) | data[1]);
+        int16_t raw_y = (int16_t)((data[2] << 8) | data[3]);
+        int16_t raw_z = (int16_t)((data[4] << 8) | data[5]);
 
-        vTaskDelay(pdMS_TO_TICKS(500)); // pause between readings
+        float x_g = raw_x / 16384.0; // because 16384 counts/g
+        float y_g = raw_y / 16384.0;
+        float z_g = raw_z / 16384.0;
+
+        printf("X: %+.2f g\nY: %+.2f g\nZ: %+.2f g\n\n", x_g, y_g, z_g);
+
+        vTaskDelay(pdMS_TO_TICKS(500)); 
     }
 }

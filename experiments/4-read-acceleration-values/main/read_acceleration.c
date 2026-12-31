@@ -50,6 +50,28 @@ MPU-6050 REGISTERS USED: (hex = decimal, ctrl f "register *decimal form*" in the
 #define MPU_SPEED_HZ  100000   // 100 kHz, standard I2C speed
 #define I2C_TIMEOUT_MS 100     // how long to wait for a transfer before giving up
 
+// MPU-6050 registers (from the register map)
+#define REG_WHO_AM_I      0x75     // identity register
+#define REG_PWR_MGMT_1    0x6B     // bit 6 = SLEEP, write 0x00 to wake
+#define REG_ACCEL_XOUT_H  0x3B     // first of the 6 acceleration bytes
+
+#define WHO_AM_I_VALUE    0x68     // what a real MPU-6050 answers
+#define ACCEL_LSB_PER_G   16384.0f // counts per g at +/-2 g (product spec)
+
+// Write one byte to one MPU register
+// A register write is one transfer: [register number, value]
+static esp_err_t mpu_write_reg(i2c_master_dev_handle_t dev, uint8_t reg, uint8_t value)
+{
+    uint8_t buf[2] = {reg, value};
+    return i2c_master_transmit(dev, buf, 2, I2C_TIMEOUT_MS);
+}
+
+// Read len bytes starting at register reg (the MPU moves to the next register after each)
+static esp_err_t mpu_read_regs(i2c_master_dev_handle_t dev, uint8_t reg, uint8_t *buf, size_t len)
+{
+    return i2c_master_transmit_receive(dev, &reg, 1, buf, len, I2C_TIMEOUT_MS);
+}
+
 void app_main(void)
 {
     // set up the ESP32's I2C controller (copied from experiment 3)
@@ -78,12 +100,11 @@ void app_main(void)
     ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &mpu_config, &mpu));
 
     // Read one register: send the register number, then read 1 byte back
-    uint8_t reg = 0x75; // WHO_AM_I register
     uint8_t who_am_i = 0; // where the answer will go
-    ESP_ERROR_CHECK(i2c_master_transmit_receive(mpu, &reg, 1, &who_am_i, 1, I2C_TIMEOUT_MS));
+    ESP_ERROR_CHECK(mpu_read_regs(mpu, REG_WHO_AM_I, &who_am_i, 1));
 
     // check that the mpu answers 0x68
-    if (who_am_i == 0x68) {
+    if (who_am_i == WHO_AM_I_VALUE) {
         printf("MPU-6050 found (WHO_AM_I = 0x%02X)\n", who_am_i);
     } else {
         printf("ERROR: WHO_AM_I = 0x%02X, does not match expected 0x68.\n", who_am_i);
@@ -92,20 +113,17 @@ void app_main(void)
 
     // 4b: wake the MPU
     // write 0x00 to register 0x6B, then pause ~100 ms
-    // A register write is one transfer: [register number, value]
-    uint8_t wake_cmd[2] = {0x6B, 0x00}; // PWR_MGMT_1 <- 0x00 (clear SLEEP bit)
-    ESP_ERROR_CHECK(i2c_master_transmit(mpu, wake_cmd, 2, I2C_TIMEOUT_MS));
+    ESP_ERROR_CHECK(mpu_write_reg(mpu, REG_PWR_MGMT_1, 0x00)); // clear SLEEP bit
     vTaskDelay(pdMS_TO_TICKS(100)); // give the sensor time to start measuring
     printf("MPU awake\n");
 
-    uint8_t accel_reg = 0x3B; // first acceleration register (ACCEL_XOUT_H)
     uint8_t data[6]; // room for the 6 acceleration bytes
 
     while (1) {
         // 4b: read raw bytes
         // read 6 bytes starting at 0x3B, print them in hex
         //mpu moves to next register after each
-        ESP_ERROR_CHECK(i2c_master_transmit_receive(mpu, &accel_reg, 1, data, 6, I2C_TIMEOUT_MS));
+        ESP_ERROR_CHECK(mpu_read_regs(mpu, REG_ACCEL_XOUT_H, data, 6));
 
         printf("raw values\nX: %02X %02X\nY: %02X %02X\nZ: %02X %02X\n",
                data[0], data[1], data[2], data[3], data[4], data[5]);
@@ -116,9 +134,9 @@ void app_main(void)
         int16_t raw_y = (int16_t)((data[2] << 8) | data[3]);
         int16_t raw_z = (int16_t)((data[4] << 8) | data[5]);
 
-        float x_g = raw_x / 16384.0; // because 16384 counts/g
-        float y_g = raw_y / 16384.0;
-        float z_g = raw_z / 16384.0;
+        float x_g = raw_x / ACCEL_LSB_PER_G; // because 16384 counts/g
+        float y_g = raw_y / ACCEL_LSB_PER_G;
+        float z_g = raw_z / ACCEL_LSB_PER_G;
 
         printf("X: %+.2f g\nY: %+.2f g\nZ: %+.2f g\n\n", x_g, y_g, z_g);
 

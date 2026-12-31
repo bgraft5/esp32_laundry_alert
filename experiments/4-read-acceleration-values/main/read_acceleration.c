@@ -92,10 +92,23 @@ void app_main(void)
 
     // 4b: wake the MPU
     // write 0x00 to register 0x6B, then pause ~100 ms
+    // A register write is one transfer: [register number, value]
+    uint8_t wake_cmd[2] = {0x6B, 0x00}; // PWR_MGMT_1 <- 0x00 (clear SLEEP bit)
+    ESP_ERROR_CHECK(i2c_master_transmit(mpu, wake_cmd, 2, I2C_TIMEOUT_MS));
+    vTaskDelay(pdMS_TO_TICKS(100)); // give the sensor time to start measuring
+    printf("MPU awake\n");
+
+    uint8_t accel_reg = 0x3B; // first acceleration register (ACCEL_XOUT_H)
+    uint8_t data[6]; // room for the 6 acceleration bytes
 
     while (1) {
         // 4b: read raw bytes
         // read 6 bytes starting at 0x3B, print them in hex
+        //mpu moves to next register after each
+        ESP_ERROR_CHECK(i2c_master_transmit_receive(mpu, &accel_reg, 1, data, 6, I2C_TIMEOUT_MS));
+
+        printf("raw values\nX: %02X %02X\nY: %02X %02X\nZ: %02X %02X\n",
+               data[0], data[1], data[2], data[3], data[4], data[5]);
 
         // 4c: convert to g's
         // combine high/low bytes into int16_t, divide by 16384.0, print X/Y/Z
